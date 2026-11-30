@@ -71,18 +71,22 @@ Observable('ERK_pp_tot', ERK(state='pp'))
 Observable('CycD_tot',   CycD())
 
 # ── 4. Add ARi monomer and competitive binding rules to the model.
-#       ARi binds at the AR lig site (same site as DHT), preventing DHT binding. Binding kinetics initialized to DHT
-#       values as a baseline assumption. These parameters are NOT calibrated — they represent fixed drug properties.
+#       ARi binds at the AR lig site (same site as DHT), preventing DHT binding. Binding/unbinding rate constants are
+#       set to values for DHT binding/unbinding, as a baseline assumption.
 #       Components are defined at module scope (same pattern as Observable additions), so PySB's SelfExporter
 #       automatically attaches them to the active model.
 Monomer('ARi', ['b'])
-Parameter('kf_AR_binds_ARi', 2.486)     # same as kf_AR_binds_DHT (baseline assumption)
-Parameter('kr_AR_binds_ARi', 5.42e-5)   # same as kr_AR_binds_DHT (baseline assumption)
-Parameter('ARi_0', 0)                   # start at zero; injected via protocol
+Parameter('ARi_0', 0)  # start at zero; injected via protocol
+# Parameter('kf_AR_binds_ARi', 2.486)     # same as kf_AR_binds_DHT (baseline assumption)
+# Parameter('kr_AR_binds_ARi', 5.42e-5)   # same as kr_AR_binds_DHT (baseline assumption)
 
 alias_model_components()
 
-Rule('AR_binds_ARi', AR(lig=None) + ARi(b=None) | AR(lig=1) % ARi(b=1), kf_AR_binds_ARi, kr_AR_binds_ARi)
+Rule('AR_binds_ARi',
+     AR(lig=None) + ARi(b=None) |
+     AR(lig=1) % ARi(b=1),
+     kf_AR_binds_DHT, kr_AR_binds_DHT)
+
 Initial(ARi(b=None), ARi_0)
 
 # ── 5. Build simulation protocols for each ARi dose.
@@ -104,6 +108,7 @@ n_cond = len(adt_protocols)
 
 # ── 6. Run simulations
 tspan_days = np.linspace(0, 10 * 24 * 3600, 101)
+tspan_days = np.unique(np.append(tspan_days, expt_data['time'].unique()))
 # expand the observables list
 observables += ['ERK_pp_tot', 'AR_p_tot', 'CycD_tot']  # First three are ['Her2_p_tot', 'cPAcP_tot', 'PSA_tot']
 
