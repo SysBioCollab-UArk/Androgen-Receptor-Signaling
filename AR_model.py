@@ -254,7 +254,7 @@ Rule('EGFR_EGF_2_p_Grb2_binds_Sos',
 # 8. EGFR-EGF-2-p-Grb2-Sos	↔	EGFR-EGF-2-p+Grb2-Sos	1.159E0±2.35E0	5.034E-2±6.075E-2	-
 #   203 78,140 163 2*kr_EGFR_EGF_2_p_releases_Grb2_Sos #_reverse_EGFR_EGF_2_p_releases_Grb2_Sos
 Parameter('kf_EGFR_EGF_2_p_releases_Grb2_Sos', 1.159)
-Parameter('kr_EGFR_EGF_2_p_releases_Grb2_Sos', 5.034)  #
+Parameter('kr_EGFR_EGF_2_p_releases_Grb2_Sos', 5.034E-2)  #
 Rule('EGFR_EGF_2_p_releases_Grb2_Sos',
      EGF(r=1, loc='extra') % EGFR(l=1, d=3, grb2_shc=4, state='p', loc='extra') %
      EGF(r=2, loc='extra') % EGFR(l=2, d=3, grb2_shc=5, state='p', loc='extra') %
@@ -300,7 +300,7 @@ Rule('EGFR_EGF_2_p_Grb2_Sos_activates_Ras',
 
 # 12. Her2-2-p+Grb2	↔	Her2-2-p-Grb2	1.976E-2±2.734E-2	9.558E-1±8.677E-1	-
 #   161 9,123 141 2*kf_Her2_2_p_binds_Grb2 #Her2_2_p_binds_Grb2
-Parameter('kf_Her2_2_p_binds_Grb2', 1.976E-1)
+Parameter('kf_Her2_2_p_binds_Grb2', 1.976E-2)
 Parameter('kr_Her2_2_p_binds_Grb2', 9.558E-1)
 Rule('Her2_2_p_binds_Grb2',
      Her2(d=3, grb2_shc=None, cpacp=None, state='p') %
@@ -472,7 +472,7 @@ Rule('Shcp_binds_Grb2',
 
 # 25	EGFR-EGF-2-p-Shc-p-Grb2-Sos+Ras-GDP	↔	EGFR-EGF-2-p-Shc-p-Grb2-Sos-Ras-GDP	3.412E-2±3.79E-2	2.066E-1±2.164E-1	-
 # 26	EGFR-EGF-2-p-Shc-p-Grb2-Sos-Ras-GDP	→	EGFR-EGF-2-p-Shc-p-Grb2-Sos+Ras-GTP	-	-	4.399E0±7.045E0
-Parameter('kf_EGFR_EGF_2_p_Shc_p_Grb2_Sos_binds_RasGDP', 3.412E-1)
+Parameter('kf_EGFR_EGF_2_p_Shc_p_Grb2_Sos_binds_RasGDP', 3.412E-2)
 Parameter('kr_EGFR_EGF_2_p_Shc_p_Grb2_Sos_binds_RasGDP', 2.066E-1)
 Parameter('kcat_EGFR_EGF_2_p_Shc_p_Grb2_Sos_activates_RasGDP', 4.399E0)
 Rule('EGFR_EGF_2_Shc_p_Grb2_Sos_binds_RasGDP',
@@ -510,7 +510,7 @@ Rule('EGFR_EGF_2_p_Shc_p_Grb2_Sos_activates_Ras',
 #   165 14,123 144 2*kr_Her2_2_p_binds_Shc_p #_reverse_Her2_2_p_binds_Shc_p
 Parameter('kf_Her2_2_p_binds_Shc', 1.208E-1)
 Parameter('kr_Her2_2_p_binds_Shc', 9.921E0)
-Parameter('kcat_Her2_2_p_phos_Shc', 2.995E-1)
+Parameter('kcat_Her2_2_p_phos_Shc', 2.995E1)
 Rule('Her2_2_p_binds_Shc',
      Her2(d=3, grb2_shc=None, cpacp=None, state='p') %
      Her2(d=3, grb2_shc=None, cpacp=None, state='p') +
@@ -555,7 +555,7 @@ Rule('Her2_2_p_Shc_p_binds_Grb2',
      kf_Her2_2_p_Shc_p_binds_Grb2, kr_Her2_2_p_Shc_p_binds_Grb2)
 
 # 31	Her2-2-p-Shc-p-Grb2+Sos	↔	Her2-2-p-Shc-p-Grb2-Sos	1.359E-1±1.23E-1	2.241E0±7.899E0	-
-Parameter('kf_Her2_2_p_Shc_p_Grb2_binds_Sos', 1.3559E-1)
+Parameter('kf_Her2_2_p_Shc_p_Grb2_binds_Sos', 1.359E-1)
 Parameter('kr_Her2_2_p_Shc_p_Grb2_binds_Sos', 2.241E0)
 Rule('Her2_2_p_Shc_p_Grb2_binds_Sos',
      Her2(d=3, grb2_shc=4, cpacp=None, state='p') %
@@ -591,7 +591,7 @@ Rule('Her2_2_p_releases_Shc_p_Grb2_Sos',
 # 34	Her2-2-p-Shc-p-Grb2-Sos-Ras-GDP	→	Her2-2-p-Shc-p-Grb2-Sos+Ras-GTP	-	-	1.882E1±4.063E1
 Parameter('kf_Her2_2_p_Shc_p_Grb2_Sos_binds_RasGDP', 1.749E-2)
 Parameter('kr_Her2_2_p_Shc_p_Grb2_Sos_binds_RasGDP', 6.129E-1)
-Parameter('kcat_Her2_2_p_Shc_p_Grb2_Sos_activates_Ras', 1.882E-1)
+Parameter('kcat_Her2_2_p_Shc_p_Grb2_Sos_activates_Ras', 1.882E1)
 Rule('Her2_2_p_Shc_p_Grb2_Sos_binds_RasGDP',
      Her2(d=3, grb2_shc=4, cpacp=None, state='p') %
      Her2(d=3, grb2_shc=5, cpacp=None, state='p') %
@@ -741,7 +741,7 @@ Rule('MEK_p_binds_Raf_p',
      Raf(ras=None, mek=None, pase1=None, state='p') |
      MEK(raf=1, erk=None, pase2=None, state='p') %
      Raf(ras=None, mek=1, pase1=None, state='p'),
-     kf_MEK_binds_Raf_p, kr_MEK_binds_Raf_p)
+     kf_MEK_p_binds_Raf_p, kr_MEK_p_binds_Raf_p)
 Rule('MEK_pp_activation',
      MEK(raf=1, erk=None, pase2=None, state='p') %
      Raf(ras=None, mek=1, pase1=None, state='p') >>
@@ -1462,7 +1462,7 @@ Rule('AR_p_DHT_binds_AR_p_DHT',
 # 115	AR-p+Pase5	↔	AR-p-Pase5	5.409E-4±5.152E-4	4.6E-3±3.726E-3	-
 # 116	AR-p-Pase5	→	AR+Pase5	-	-	3.637E-3±2.758E-3
 Parameter('kf_AR_p_binds_Pase5', 5.409E-4)
-Parameter('kr_AR_p_binds_Pase5', 3.637E-3)
+Parameter('kr_AR_p_binds_Pase5', 4.6E-3)
 Parameter('kcat_AR_p_binds_Pase5', 3.637E-3)
 Rule('AR_p_binds_Pase5',
      AR(lig=None, ar=None, erk=None, pase5=None, gene=None, state='p') + Pase5(ar_ets=None) |
@@ -1568,8 +1568,8 @@ Rule('AP1_p_dephos_Pase6',
 # 141	Her2-2-p-Grb2-Sos+PI3K	↔	Her2-2-p-Grb2-Sos-PI3K	2.125E-1±2.91E-1	1.412E-2±3.191E-2	-
 # 142	Her2-2-p-Grb2-Sos-PI3K	→	Her2-2-p-Grb2-Sos+Act-PI3K	-	-	1.941E-1±3.754E-1
 Parameter('kf_Her2_2_p_Grb2_Sos_binds_PI3K', 2.125E-1)
-Parameter('kr_Her2_2_p_Grb2_Sos_binds_PI3K', 2.125E-1)
-Parameter('kcat_Her2_2_p_Grb2_Sos_binds_PI3K_Act', 2.125E-1)
+Parameter('kr_Her2_2_p_Grb2_Sos_binds_PI3K', 1.412E-2)
+Parameter('kcat_Her2_2_p_Grb2_Sos_binds_PI3K_Act', 1.941E-1)
 Rule('Her2_2_p_Grb2_Sos_binds_PI3K',
      Her2(d=3, grb2_shc=4, cpacp=None, state='p') % Her2(d=3, grb2_shc=5, cpacp=None, state='p') %
      Grb2(r1=4, r2=5, sos=6, shc=None) %
@@ -2100,11 +2100,12 @@ k_terminate = 3.797e-2
 k_prot_deg = 9.309e-6
 create_translation_rules(PSA, kf_kr, k_release, k_elongate, k_terminate, k_prot_deg)
 
-# NEW RULE — keeps sPAcP(loc='extra') intact for future use
-Parameter('k_deg_sPAcP_extra', k_deg_sPAcP.value)  # New parameter — fixed, not sampled by PyDREAM
+# NEW RULE — prevents indefinite accumulation of extracellular sPAcP
+# For now, assume equal intracellular and extracellular degradation rate constants
+# Parameter('k_deg_sPAcP_extra', k_deg_sPAcP.value)
 Rule('sPAcP_extra_degrades',
      sPAcP(r1=None, r2=None, loc='extra') >> None,
-     k_deg_sPAcP_extra)
+     k_deg_sPAcP)
 
 # Fix rate constants by dividing out multiplicative factors (lines are from the BNG NET file)
 mult_factor_lines = '''
@@ -2112,14 +2113,14 @@ mult_factor_lines = '''
 24 50,50 95 0.5*kon_AR_p_dimerize #AR_p_dimerizes
 43 15,15 110 0.5*kf_cPAcP_dimer #cPAcP_dimerize
 64 76,76 122 0.5*kf_EGFR_EGF_dimerize #EGFR_EGF_dimerization
-69 16,77 125 kf_Her2_2_binds_sPAcP #Her2_2_binds_sPAcP
+69 17,77 125 2*kf_Her2_2_binds_sPAcP #Her2_2_binds_sPAc
 94 90,90 126 0.5*kf_2_EGFR_EGFi_to_EGFR_EGF_2i #dimerize_2_EGFR_EGFi
 137 59,95 131 2*kon_g_cPAcP_AR_p_2 #g_cPAcP_binds_AR_p_2
 142 60,95 133 2*kon_g_sPAcP_AR_p_2 #g_sPAcP_binds_AR_p_2
 155 62,95 138 2*kon_g_PSA_AR_p_2 #g_PSA_binds_AR_p_2
 161 9,123 141 2*kf_Her2_2_p_binds_Grb2 #Her2_2_p_binds_Grb2
 162 78,123 142 2*kr_Her2_2_p_Grb2_Sos_dissoc #_reverse_Her2_2_p_Grb2_Sos_dissoc
-164 13,123 143 2*kf_He2*r2_2_p_binds_Shc #Her2_2_p_binds_Shc
+164 13,123 143 2*kf_Her2_2_p_binds_Shc #Her2_2_p_binds_Shc
 165 14,123 144 2*kr_Her2_2_p_binds_Shc_p #_reverse_Her2_2_p_binds_Shc_p
 166 123,124 145 2*kr_Her2_2_p_releases_Shc_p_Grb2_Sos #_reverse_Her2_2_p_releases_Shc_p_Grb2_Sos
 167 15,123 146 2*kf_Her2_2_p_cPAcP_dephos #Her2_2_p_binds_cPAcP
