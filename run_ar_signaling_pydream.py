@@ -3,15 +3,17 @@ from param_calibration import *
 from pysb.simulator import ScipyOdeSimulator
 from SIM_PROTOCOLS.sim_protocols import *
 import os
+from pathlib import Path
 
-this_dir = os.path.dirname(__file__)
+this_dir = os.path.dirname(os.path.abspath(__file__))
 expt_data_file = os.path.join(this_dir, 'DATA', 'Tasseff_2010.csv')
 expt_data = pd.read_csv(expt_data_file)
 
 solver = ScipyOdeSimulator(model)
 
 DHT_stimulation_10_nM = SequentialInjections(solver, t_equil=10 * 24 * 3600,  # 10 days
-                                                 time_perturb_value={0: ('DHT(b=None)', 10)})
+                                             time_perturb_value={0: ('DHT(b=None)', 10)}, adapt_equil=True)
+
 observables = ['Her2_p_tot', 'cPAcP_tot', 'PSA_tot']
 protocol_A = ScaleBkProtocol(DHT_stimulation_10_nM, observables, expt_data=expt_data)
 
@@ -35,12 +37,20 @@ param_expts_map=None
 
 if __name__ == '__main__':
 
+    if list(Path.cwd().glob('dreamzs*')):
+        raise RuntimeError('Use a fresh working directory for the new calibration.')
+
+    DHT_stimulation_10_nM.warm_start = \
+        ConservationWarmStart.from_file(solver, os.path.join(this_dir, 'AR_warm_start.npz'), no_sample)
+    DHT_stimulation_10_nM.adapt_equil['atol'] = 1e-9
+
     calibrator = ParameterCalibration(model,
                                       expt_data_file,
                                       sim_protocols,
                                       priors=custom_priors,
                                       no_sample=no_sample,
+                                      default_prior=('norm', 0.5),
                                       param_expts_map=param_expts_map)
 
-    calibrator.run(niterations=50000, nchains=5, plot_results=True,
+    calibrator.run(niterations=50000, nchains=5, timeout=60, plot_results=True,
                    plot_tc_args={'separate_plots': False, 'save_sim_data': True}, restart=False)
