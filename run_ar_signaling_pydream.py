@@ -4,6 +4,7 @@ from pysb.simulator import ScipyOdeSimulator
 from SIM_PROTOCOLS.sim_protocols import *
 import os
 from pathlib import Path
+from pydream_util import generate_valid_starts
 
 this_dir = os.path.dirname(os.path.abspath(__file__))
 expt_data_file = os.path.join(this_dir, 'DATA', 'Tasseff_2010.csv')
@@ -52,5 +53,12 @@ if __name__ == '__main__':
                                       default_prior=('norm', 0.5),
                                       param_expts_map=param_expts_map)
 
-    calibrator.run(niterations=50000, nchains=5, timeout=60, plot_results=True,
+    nchains = 5
+    timeout = 60
+    starts = generate_valid_starts(calibrator.sampled_params_list, calibrator.likelihood, nchains=nchains,
+                                   timeout=timeout)
+
+    np.save('initial_chain_positions.npy', np.array(starts))
+
+    calibrator.run(niterations=50000, nchains=nchains, start=starts, timeout=timeout, plot_results=True,
                    plot_tc_args={'separate_plots': False, 'save_sim_data': True}, restart=False)
