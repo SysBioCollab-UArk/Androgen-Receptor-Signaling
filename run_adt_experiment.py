@@ -82,9 +82,15 @@ Parameter('ARi_0', 0)  # start at zero; injected via protocol
 
 alias_model_components()
 
+# The site constraints here mirror `AR_binds_DHT` in AR_model.py exactly, so ARi competes with DHT for the same
+# AR population: unliganded, un-dimerized (ar=None), not bound to ERK or Pase5, not bound to DNA (gene=None), and
+# unphosphorylated (state='u'). Without these constraints the pattern matches AR in any context, which lets ARi
+# bind and unbind phosphorylated, dimerized and DNA-bound AR (29 ARi species instead of 2).
+# There is deliberately no `AR_phos_ARi` counterpart to `AR_phos_DHT`: ARi occupies the ligand site without
+# triggering AR activation, which is what makes it an antagonist rather than an agonist.
 Rule('AR_binds_ARi',
-     AR(lig=None) + ARi(b=None) |
-     AR(lig=1) % ARi(b=1),
+     AR(lig=None, ar=None, erk=None, pase5=None, gene=None, state='u') + ARi(b=None) |
+     AR(lig=1, ar=None, erk=None, pase5=None, gene=None, state='u') % ARi(b=1),
      kf_AR_binds_DHT, kr_AR_binds_DHT)
 
 Initial(ARi(b=None), ARi_0)
@@ -99,9 +105,15 @@ t_equil = 10 * 24 * 3600  # 10 days
 model.reset_equations()  # clear out model.species, model.reactions, etc.
 solver = ScipyOdeSimulator(model)
 
+# `adapt_equil=True` matches the calibration protocol in `run_ar_signaling_pydream`, so the simulations here
+# equilibrate the same way as the simulations the parameter samples were fit with.
+# NOTE: `warm_start` is not set. Adding the ARi monomer changes the species list (211 -> 213), and
+# `ConservationWarmStart.from_file()` verifies the saved species ordering against the model, so AR_warm_start.npz
+# is rejected here by design. Using a warm start in this script would require an npz generated for the
+# ARi-extended model.
 adt_protocols = []
 for dose in ARi_doses_nM:
-    inj = SequentialInjections(solver, t_equil=t_equil,
+    inj = SequentialInjections(solver, t_equil=t_equil, adapt_equil=True,
                                time_perturb_value={0: [('DHT(b=None)', 10), ('ARi(b=None)', dose)]})
     adt_protocols.append(ScaleBkProtocol(inj, observables, expt_data=expt_data))
 n_cond = len(adt_protocols)
