@@ -38,7 +38,9 @@ param_expts_map=None
 
 if __name__ == '__main__':
 
-    if list(Path.cwd().glob('dreamzs*')):
+    restart = False
+
+    if not restart and list(Path.cwd().glob('dreamzs*')):
         raise RuntimeError('Use a fresh working directory for the new calibration.')
 
     DHT_stimulation_10_nM.warm_start = \
@@ -55,10 +57,13 @@ if __name__ == '__main__':
 
     nchains = 5
     timeout = 60
-    starts = generate_valid_starts(calibrator.sampled_params_list, calibrator.likelihood, nchains=nchains,
-                                   timeout=timeout)
 
-    np.save('initial_chain_positions.npy', np.array(starts))
+    starts = None
+    if not restart:
+        starts = generate_valid_starts(calibrator.sampled_params_list, calibrator.likelihood, nchains=nchains,
+                                       timeout=timeout)
+        np.save('initial_chain_positions.npy', np.array(starts))
 
     calibrator.run(niterations=50000, nchains=nchains, start=starts, timeout=timeout, plot_results=True,
-                   plot_tc_args={'separate_plots': False, 'save_sim_data': True}, restart=False)
+                   plot_tc_args={'separate_plots': False, 'save_sim_data': True},
+                   restart=restart)
